@@ -303,77 +303,236 @@
       text-wrap: pretty;
     }
 
-    /* Проекты */
-    .project-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
+    /* Проекты: бесшовные полноэкранные сцены */
+    .projects {
+      margin-top: 3rem;
+      overflow-x: clip;
     }
-    .project-card {
+    .project-item { margin-bottom: 5.5rem; }
+    .project-item:last-child { margin-bottom: 0; }
+
+    .project-visual {
       position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+      text-align: left;
+      transform: perspective(2200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.002);
+      transform-style: preserve-3d;
+      transition: transform 520ms cubic-bezier(0.22, 0.61, 0.36, 1);
+      will-change: transform;
+    }
+    .project-visual:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+    .project-frame {
+      position: relative;
+      display: block;
       overflow: hidden;
-      border: 1px solid var(--border);
-      border-radius: 2px;
-      background: var(--surface);
-      transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
-      transition: border-color 200ms var(--ease-out),
-                  transform 220ms var(--ease-out);
     }
-    .project-card:hover {
-      --lift: -4px;
-      border-color: var(--border-strong);
+    .project-frame img {
+      display: block;
+      width: 100%;
+      height: clamp(300px, 58vh, 620px);
+      object-fit: cover;
+      filter: brightness(0.86) saturate(0.92);
+      transform: scale(1.1);
+      transition: filter 400ms var(--ease-out);
+      will-change: transform;
     }
-    .project-card::after {
+    .project-frame::after {
       content: '';
       position: absolute;
       inset: 0;
-      z-index: 0;
-      background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(200, 168, 122, 0.16), transparent 65%);
-      opacity: 0;
-      transition: opacity 250ms var(--ease-out);
       pointer-events: none;
+      background: linear-gradient(180deg, rgba(11, 12, 14, 0.18) 0%, transparent 22%, transparent 72%, rgba(11, 12, 14, 0.62) 100%);
+      transition: opacity 400ms var(--ease-out);
     }
-    .project-card:hover::after { opacity: 1; }
-    .project-card img {
-      display: block;
-      width: 100%;
-      height: 360px;
-      object-fit: cover;
-      filter: brightness(0.9) saturate(0.95);
-      transform: scale(1.12);
-      will-change: transform;
-    }
-    .project-overlay {
+    .project-visual:hover .project-frame img,
+    .project-visual:focus-visible .project-frame img { filter: brightness(1) saturate(1); }
+    .project-visual:hover .project-frame::after,
+    .project-visual:focus-visible .project-frame::after { opacity: 0.55; }
+    .project-open-hint {
       position: absolute;
-      inset: auto 0 0 0;
-      z-index: 1;
-      padding: 3.5rem 1.6rem 1.6rem;
-      background: linear-gradient(180deg, transparent 0%, rgba(6, 7, 9, 0.70) 30%, rgba(6, 7, 9, 0.94) 55%, rgba(6, 7, 9, 0.98) 100%);
+      top: 1.2rem;
+      right: 1.4rem;
+      z-index: 2;
+      padding: 0.5rem 0.85rem;
+      background: rgba(11, 12, 14, 0.74);
+      border: 1px solid rgba(244, 241, 234, 0.28);
       color: var(--text);
-    }
-    .project-kicker {
-      margin-bottom: 0.7rem;
-      font-size: 0.7rem;
+      font-size: 0.66rem;
       font-weight: 600;
-      letter-spacing: 0.13em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: rgba(244, 241, 234, 0.75);
+      opacity: 0;
+      transform: translateZ(46px) translateY(-4px);
+      transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
+    }
+    .project-visual:hover .project-open-hint,
+    .project-visual:focus-visible .project-open-hint {
+      opacity: 1;
+      transform: translateZ(46px) translateY(0);
+    }
+
+    .project-meta {
+      display: grid;
+      grid-template-columns: 3rem 1fr;
+      gap: 1rem 1.5rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border);
+    }
+    .project-index {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      line-height: 1;
+      color: var(--accent);
+    }
+    .project-body {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.8rem 2.5rem;
+      flex-wrap: wrap;
     }
     .project-title {
-      margin-bottom: 0.5rem;
-      font-size: 1.45rem;
+      margin-bottom: 0.35rem;
+      font-size: 1.35rem;
       font-weight: 600;
       letter-spacing: -0.01em;
       line-height: 1.2;
       text-wrap: balance;
     }
     .project-desc {
-      max-width: 44ch;
+      max-width: 48ch;
       margin-bottom: 0;
       font-size: 0.94rem;
-      line-height: 1.55;
-      color: rgba(244, 241, 234, 0.72);
+      line-height: 1.6;
+      color: var(--text-muted);
       text-wrap: pretty;
+    }
+    .project-side {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.55rem;
+      margin-left: auto;
+    }
+    .project-tags {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--text-subtle);
+      white-space: nowrap;
+    }
+    .project-open {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-bottom: 1px solid transparent;
+      transition: border-color 180ms var(--ease-out), color 180ms var(--ease-out);
+    }
+    .project-open:hover { color: var(--accent-hover); border-bottom-color: var(--accent-hover); }
+
+    /* Диалог проекта */
+    .project-dialog {
+      width: min(580px, calc(100vw - 2.5rem));
+      max-height: calc(100vh - 3rem);
+      padding: 0;
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+    }
+    .project-dialog::backdrop {
+      background: rgba(7, 8, 10, 0.78);
+      backdrop-filter: blur(6px);
+    }
+    .dialog-image {
+      display: block;
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+    .dialog-body { position: relative; padding: 2.2rem 2.2rem 2rem; }
+    .dialog-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      z-index: 2;
+      width: 2.3rem;
+      height: 2.3rem;
+      display: grid;
+      place-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: color 180ms var(--ease-out), border-color 180ms var(--ease-out);
+    }
+    .dialog-close:hover { color: var(--text); border-color: var(--border-strong); }
+    .dialog-kicker {
+      margin-bottom: 0.4rem;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .dialog-title {
+      margin-bottom: 0.9rem;
+      font-size: 1.8rem;
+      font-weight: 600;
+      line-height: 1.15;
+      text-wrap: balance;
+    }
+    .dialog-body > p {
+      margin-bottom: 0;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      line-height: 1.7;
+      text-wrap: pretty;
+    }
+    .dialog-facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem 1.5rem;
+      margin: 1.7rem 0;
+      padding: 1.2rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .dialog-facts dt {
+      margin-bottom: 0.35rem;
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-subtle);
+    }
+    .dialog-facts dd { margin: 0; font-size: 0.92rem; }
+    .dialog-note { margin: 0 0 1.4rem; font-size: 0.85rem; color: var(--text-subtle); }
+    body.dialog-open { overflow: hidden; }
+    .project-dialog[open] { animation: dialogIn 240ms var(--ease-out); }
+    @keyframes dialogIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: none; }
     }
 
     /* Контакты */
@@ -460,9 +619,9 @@
       animation: revealIn 600ms var(--ease-out) both;
       animation-delay: var(--reveal-delay, 0ms);
     }
-    .project-card:nth-child(2) { --reveal-delay: 90ms; }
-    .project-card:nth-child(3) { --reveal-delay: 180ms; }
-    .project-card:nth-child(4) { --reveal-delay: 270ms; }
+    .project-item:nth-child(2) { --reveal-delay: 90ms; }
+    .project-item:nth-child(3) { --reveal-delay: 180ms; }
+    .project-item:nth-child(4) { --reveal-delay: 270ms; }
     .contact-item:nth-child(2) { --reveal-delay: 90ms; }
     .contact-item:nth-child(3) { --reveal-delay: 180ms; }
 
@@ -489,9 +648,7 @@
 
     /* Адаптив */
     @media (min-width: 768px) {
-      .project-grid { grid-template-columns: repeat(2, 1fr); }
-      .project-card img { height: 420px; }
-      .project-overlay { padding: 4rem 1.9rem 1.9rem; }
+      .project-meta { grid-template-columns: 4rem 1fr; }
     }
     @media (min-width: 992px) {
       .contact-grid { grid-template-columns: repeat(3, 1fr); gap: 0; }
@@ -519,6 +676,19 @@
       .section-head { margin-bottom: 2.5rem; }
       .portfolio { padding: 5rem 0; }
       .contact { padding: 4.5rem 0; }
+      .project-item { margin-bottom: 4rem; }
+      .project-meta { grid-template-columns: 1fr; gap: 0.6rem; }
+      .project-body { flex-direction: column; gap: 0.9rem; }
+      .project-side {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        margin-left: 0;
+      }
+      .project-open-hint { top: 0.8rem; right: 0.8rem; font-size: 0.6rem; }
+      .dialog-body { padding: 1.8rem 1.4rem 1.6rem; }
+      .dialog-facts { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
       .navbar,
@@ -526,10 +696,12 @@
       .navbar-nav .nav-link::after,
       .btn-arch,
       .btn-outline-arch,
-      .project-card,
+      .project-visual,
+      .project-frame img,
       .contact-item a {
         transition: none;
       }
+      .project-dialog[open] { animation: none; }
       .js .reveal { translate: none; }
       .js .reveal.is-visible { animation: none; }
     }
@@ -581,50 +753,179 @@
         <h2 class="section-title">Избранные проекты</h2>
         <p class="section-subtitle">Каждый объект — баланс инженерии, эстетики и функции.</p>
       </div>
+    </div>
 
-      <div class="project-grid">
-        <!-- Project 1 -->
-        <article class="project-card reveal">
-          <img src="assets/project-1.svg" alt="Жилой комплекс Горизонт — панорамное остекление и зелёные дворы" loading="lazy" decoding="async">
-          <div class="project-overlay">
-            <p class="project-kicker">01 — Жилое / 2023</p>
-            <h3 class="project-title">ЖК «Горизонт»</h3>
-            <p class="project-desc">Городская жилая застройка с панорамным остеклением и зелёными дворами.</p>
+    <div class="projects">
+      <!-- Project 1 -->
+      <article class="project-item reveal">
+        <button class="project-visual" type="button" data-project="1" aria-haspopup="dialog" aria-label="Открыть описание проекта ЖК «Горизонт»">
+          <span class="project-frame">
+            <img src="assets/project-1.svg" alt="Жилой комплекс «Горизонт» — панорамное остекление и зелёные дворы" loading="lazy" decoding="async">
+          </span>
+          <span class="project-open-hint">Смотреть проект</span>
+        </button>
+        <div class="container">
+          <div class="project-meta">
+            <span class="project-index" aria-hidden="true">01</span>
+            <div class="project-body">
+              <div>
+                <h3 class="project-title">ЖК «Горизонт»</h3>
+                <p class="project-desc">Городская жилая застройка с панорамным остеклением и зелёными дворами.</p>
+              </div>
+              <div class="project-side">
+                <span class="project-tags">Жилое / 2023</span>
+                <button class="project-open" type="button" data-project="1">Описание</button>
+              </div>
+            </div>
           </div>
-        </article>
+        </div>
+      </article>
 
-        <!-- Project 2 -->
-        <article class="project-card reveal">
-          <img src="assets/project-2.svg" alt="Бизнес-центр Вертикаль — энергоэффективный офис класса А" loading="lazy" decoding="async">
-          <div class="project-overlay">
-            <p class="project-kicker">02 — Коммерческое / 2022</p>
-            <h3 class="project-title">БЦ «Вертикаль»</h3>
-            <p class="project-desc">Офисное пространство класса А с энергоэффективной оболочкой.</p>
+      <!-- Project 2 -->
+      <article class="project-item reveal">
+        <button class="project-visual" type="button" data-project="2" aria-haspopup="dialog" aria-label="Открыть описание проекта БЦ «Вертикаль»">
+          <span class="project-frame">
+            <img src="assets/project-2.svg" alt="Бизнес-центр «Вертикаль» — энергоэффективный офис класса А" loading="lazy" decoding="async">
+          </span>
+          <span class="project-open-hint">Смотреть проект</span>
+        </button>
+        <div class="container">
+          <div class="project-meta">
+            <span class="project-index" aria-hidden="true">02</span>
+            <div class="project-body">
+              <div>
+                <h3 class="project-title">БЦ «Вертикаль»</h3>
+                <p class="project-desc">Офисное пространство класса А с энергоэффективной оболочкой.</p>
+              </div>
+              <div class="project-side">
+                <span class="project-tags">Коммерческое / 2022</span>
+                <button class="project-open" type="button" data-project="2">Описание</button>
+              </div>
+            </div>
           </div>
-        </article>
+        </div>
+      </article>
 
-        <!-- Project 3 -->
-        <article class="project-card reveal">
-          <img src="assets/project-3.svg" alt="Частная резиденция Лес — дом в природном ландшафте" loading="lazy" decoding="async">
-          <div class="project-overlay">
-            <p class="project-kicker">03 — Частное / 2024</p>
-            <h3 class="project-title">Резиденция «Лес»</h3>
-            <p class="project-desc">Частный дом в гармонии с природным ландшафтом и минималистичной эстетикой.</p>
+      <!-- Project 3 -->
+      <article class="project-item reveal">
+        <button class="project-visual" type="button" data-project="3" aria-haspopup="dialog" aria-label="Открыть описание проекта Резиденция «Лес»">
+          <span class="project-frame">
+            <img src="assets/project-3.svg" alt="Частная резиденция «Лес» — дом в природном ландшафте" loading="lazy" decoding="async">
+          </span>
+          <span class="project-open-hint">Смотреть проект</span>
+        </button>
+        <div class="container">
+          <div class="project-meta">
+            <span class="project-index" aria-hidden="true">03</span>
+            <div class="project-body">
+              <div>
+                <h3 class="project-title">Резиденция «Лес»</h3>
+                <p class="project-desc">Частный дом в гармонии с природным ландшафтом и минималистичной эстетикой.</p>
+              </div>
+              <div class="project-side">
+                <span class="project-tags">Частное / 2024</span>
+                <button class="project-open" type="button" data-project="3">Описание</button>
+              </div>
+            </div>
           </div>
-        </article>
+        </div>
+      </article>
 
-        <!-- Project 4 -->
-        <article class="project-card reveal">
-          <img src="assets/project-4.svg" alt="Культурный центр Пространство — гибкие залы и естественное освещение" loading="lazy" decoding="async">
-          <div class="project-overlay">
-            <p class="project-kicker">04 — Культура / 2021</p>
-            <h3 class="project-title">Центр «Пространство»</h3>
-            <p class="project-desc">Общественный комплекс с гибкими залами и акцентом на естественное освещение.</p>
+      <!-- Project 4 -->
+      <article class="project-item reveal">
+        <button class="project-visual" type="button" data-project="4" aria-haspopup="dialog" aria-label="Открыть описание проекта Центр «Пространство»">
+          <span class="project-frame">
+            <img src="assets/project-4.svg" alt="Культурный центр «Пространство» — гибкие залы и естественное освещение" loading="lazy" decoding="async">
+          </span>
+          <span class="project-open-hint">Смотреть проект</span>
+        </button>
+        <div class="container">
+          <div class="project-meta">
+            <span class="project-index" aria-hidden="true">04</span>
+            <div class="project-body">
+              <div>
+                <h3 class="project-title">Центр «Пространство»</h3>
+                <p class="project-desc">Общественный комплекс с гибкими залами и акцентом на естественное освещение.</p>
+              </div>
+              <div class="project-side">
+                <span class="project-tags">Культура / 2021</span>
+                <button class="project-open" type="button" data-project="4">Описание</button>
+              </div>
+            </div>
           </div>
-        </article>
-      </div>
+        </div>
+      </article>
     </div>
   </section>
+
+  <!-- Описания проектов -->
+  <dialog class="project-dialog" id="project-1" aria-labelledby="project-1-title">
+    <img class="dialog-image" src="assets/project-1.svg" alt="" loading="lazy" decoding="async">
+    <div class="dialog-body">
+      <button class="dialog-close" type="button" data-close aria-label="Закрыть">✕</button>
+      <p class="dialog-kicker">01 — Жилое / 2023</p>
+      <h3 class="dialog-title" id="project-1-title">ЖК «Горизонт»</h3>
+      <p>Городская жилая застройка с панорамным остеклением и зелёными дворами.</p>
+      <dl class="dialog-facts">
+        <div><dt>Тип</dt><dd>Жилое строительство</dd></div>
+        <div><dt>Год</dt><dd>2023</dd></div>
+        <div><dt>Роль</dt><dd>Главный инженер проекта</dd></div>
+      </dl>
+      <p class="dialog-note">Детали, состав работ и материалы расскажу при обсуждении.</p>
+      <a class="btn btn-arch" href="#contact" data-close>Обсудить похожий проект</a>
+    </div>
+  </dialog>
+
+  <dialog class="project-dialog" id="project-2" aria-labelledby="project-2-title">
+    <img class="dialog-image" src="assets/project-2.svg" alt="" loading="lazy" decoding="async">
+    <div class="dialog-body">
+      <button class="dialog-close" type="button" data-close aria-label="Закрыть">✕</button>
+      <p class="dialog-kicker">02 — Коммерческое / 2022</p>
+      <h3 class="dialog-title" id="project-2-title">БЦ «Вертикаль»</h3>
+      <p>Офисное пространство класса А с энергоэффективной оболочкой.</p>
+      <dl class="dialog-facts">
+        <div><dt>Тип</dt><dd>Коммерческое строительство</dd></div>
+        <div><dt>Год</dt><dd>2022</dd></div>
+        <div><dt>Роль</dt><dd>Главный инженер проекта</dd></div>
+      </dl>
+      <p class="dialog-note">Детали, состав работ и материалы расскажу при обсуждении.</p>
+      <a class="btn btn-arch" href="#contact" data-close>Обсудить похожий проект</a>
+    </div>
+  </dialog>
+
+  <dialog class="project-dialog" id="project-3" aria-labelledby="project-3-title">
+    <img class="dialog-image" src="assets/project-3.svg" alt="" loading="lazy" decoding="async">
+    <div class="dialog-body">
+      <button class="dialog-close" type="button" data-close aria-label="Закрыть">✕</button>
+      <p class="dialog-kicker">03 — Частное / 2024</p>
+      <h3 class="dialog-title" id="project-3-title">Резиденция «Лес»</h3>
+      <p>Частный дом в гармонии с природным ландшафтом и минималистичной эстетикой.</p>
+      <dl class="dialog-facts">
+        <div><dt>Тип</dt><dd>Частное строительство</dd></div>
+        <div><dt>Год</dt><dd>2024</dd></div>
+        <div><dt>Роль</dt><dd>Главный инженер проекта</dd></div>
+      </dl>
+      <p class="dialog-note">Детали, состав работ и материалы расскажу при обсуждении.</p>
+      <a class="btn btn-arch" href="#contact" data-close>Обсудить похожий проект</a>
+    </div>
+  </dialog>
+
+  <dialog class="project-dialog" id="project-4" aria-labelledby="project-4-title">
+    <img class="dialog-image" src="assets/project-4.svg" alt="" loading="lazy" decoding="async">
+    <div class="dialog-body">
+      <button class="dialog-close" type="button" data-close aria-label="Закрыть">✕</button>
+      <p class="dialog-kicker">04 — Культура / 2021</p>
+      <h3 class="dialog-title" id="project-4-title">Центр «Пространство»</h3>
+      <p>Общественный комплекс с гибкими залами и акцентом на естественное освещение.</p>
+      <dl class="dialog-facts">
+        <div><dt>Тип</dt><dd>Культурное строительство</dd></div>
+        <div><dt>Год</dt><dd>2021</dd></div>
+        <div><dt>Роль</dt><dd>Главный инженер проекта</dd></div>
+      </dl>
+      <p class="dialog-note">Детали, состав работ и материалы расскажу при обсуждении.</p>
+      <a class="btn btn-arch" href="#contact" data-close>Обсудить похожий проект</a>
+    </div>
+  </dialog>
 
   <!-- Contact -->
   <section id="contact" class="contact">
@@ -686,7 +987,7 @@
       const nav = document.querySelector('.navbar');
       const hero = document.querySelector('.hero');
       const progress = document.querySelector('.scroll-progress');
-      const imgs = Array.from(document.querySelectorAll('.project-card img'));
+      const imgs = Array.from(document.querySelectorAll('.project-visual img'));
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       let lastY = window.scrollY;
@@ -789,23 +1090,70 @@
       sections.forEach(function (s) { observer.observe(s); });
     })();
 
-    // Лёгкий наклон карточек за курсором
+    // 3D-поворот здания за курсором
     (function () {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-      document.querySelectorAll('.project-card').forEach(function (card) {
-        card.addEventListener('mousemove', function (e) {
-          const r = card.getBoundingClientRect();
+      document.querySelectorAll('.project-visual').forEach(function (visual) {
+        visual.addEventListener('mousemove', function (e) {
+          const r = visual.getBoundingClientRect();
           const px = (e.clientX - r.left) / r.width;
           const py = (e.clientY - r.top) / r.height;
-          card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
-          card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
-          card.style.setProperty('--ry', ((px - 0.5) * 4).toFixed(2) + 'deg');
-          card.style.setProperty('--rx', ((0.5 - py) * 4).toFixed(2) + 'deg');
+          visual.style.setProperty('--ry', ((px - 0.5) * 14).toFixed(2) + 'deg');
+          visual.style.setProperty('--rx', ((0.5 - py) * 9).toFixed(2) + 'deg');
         });
-        card.addEventListener('mouseleave', function () {
-          card.style.setProperty('--rx', '0deg');
-          card.style.setProperty('--ry', '0deg');
+        visual.addEventListener('mouseleave', function () {
+          visual.style.setProperty('--rx', '0deg');
+          visual.style.setProperty('--ry', '0deg');
+        });
+      });
+    })();
+
+    // Диалоги с описанием проектов
+    (function () {
+      const dialogs = Array.from(document.querySelectorAll('.project-dialog'));
+      if (!dialogs.length) return;
+
+      function openDialog(id) {
+        const dialog = document.getElementById('project-' + id);
+        if (!dialog) return;
+        if (typeof dialog.showModal === 'function') {
+          dialog.showModal();
+        } else {
+          dialog.setAttribute('open', '');
+        }
+        document.body.classList.add('dialog-open');
+      }
+
+      function closeDialog(dialog) {
+        if (typeof dialog.close === 'function') {
+          dialog.close();
+        } else {
+          dialog.removeAttribute('open');
+          document.body.classList.remove('dialog-open');
+        }
+      }
+
+      document.querySelectorAll('[data-project]').forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          openDialog(trigger.getAttribute('data-project'));
+        });
+      });
+
+      dialogs.forEach(function (dialog) {
+        dialog.addEventListener('close', function () {
+          document.body.classList.remove('dialog-open');
+        });
+        // клик по затемнённой подложке
+        dialog.addEventListener('click', function (e) {
+          if (e.target === dialog) closeDialog(dialog);
+        });
+      });
+
+      document.querySelectorAll('.project-dialog [data-close]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          const dialog = el.closest('dialog');
+          if (dialog) closeDialog(dialog);
         });
       });
     })();
