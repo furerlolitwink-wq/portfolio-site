@@ -212,7 +212,7 @@
       padding-bottom: 0.4rem;
       font-size: 0.8rem;
       line-height: 1.7;
-      color: var(--subtle);
+      color: var(--muted);
       text-align: right;
     }
 
@@ -361,7 +361,7 @@
     }
     .project-kind {
       font-size: 0.86rem;
-      color: var(--subtle);
+      color: var(--muted);
     }
     .project-open {
       padding: 0;
@@ -400,6 +400,9 @@
       width: 100%;
       height: 240px;
       object-fit: cover;
+    }
+    @media (max-height: 740px) {
+      .dialog-image { height: 170px; }
     }
     .dialog-body { position: relative; padding: 2rem; }
     .dialog-close {
@@ -453,10 +456,10 @@
       margin-bottom: 0.3rem;
       font-size: 0.8rem;
       font-weight: 400;
-      color: var(--subtle);
+      color: var(--muted);
     }
     .dialog-facts dd { margin: 0; font-size: 0.95rem; }
-    .dialog-note { margin: 0 0 1.4rem; font-size: 0.86rem; color: var(--subtle); }
+    .dialog-note { margin: 0 0 1.4rem; font-size: 0.86rem; color: var(--muted); }
     body.dialog-open { overflow: hidden; }
     .project-dialog[open] { animation: dialogIn 240ms var(--ease); }
     @keyframes dialogIn {
@@ -507,7 +510,7 @@
       text-decoration-color: var(--accent);
     }
     .contact-place {
-      color: var(--subtle);
+      color: var(--muted);
       font-size: 0.9rem;
     }
 
@@ -516,7 +519,7 @@
       padding: 2rem 0;
       border-top: 1px solid var(--line);
       font-size: 0.85rem;
-      color: var(--subtle);
+      color: var(--muted);
     }
     .footer-inner {
       display: flex;
