@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#16202a"/>
+      <stop offset=".5" stop-color="#3d4d5c"/>
+      <stop offset="1" stop-color="#b9a487"/>
+    </linearGradient>
+    <linearGradient id="b1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22303c"/>
+      <stop offset="1" stop-color="#374a5a"/>
+    </linearGradient>
+    <linearGradient id="b2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b3b48"/>
+      <stop offset="1" stop-color="#1a242d"/>
+    </linearGradient>
+    <pattern id="win" width="30" height="40" patternUnits="userSpaceOnUse">
+      <rect x="7" y="10" width="13" height="18" rx="1" fill="#f0d9a8" opacity=".5"/>
+    </pattern>
+    <pattern id="win2" width="24" height="32" patternUnits="userSpaceOnUse">
+      <rect x="6" y="8" width="10" height="14" rx="1" fill="#cfe3ef" opacity=".32"/>
+    </pattern>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+  <circle cx="1480" cy="280" r="120" fill="#f3e3c3" opacity=".9"/>
+  <circle cx="1480" cy="280" r="180" fill="#f3e3c3" opacity=".12"/>
+  <g fill="#2d3d4a" opacity=".5">
+    <rect x="60" y="560" width="120" height="520"/>
+    <rect x="210" y="640" width="90" height="440"/>
+    <rect x="330" y="500" width="150" height="580"/>
+    <rect x="1080" y="600" width="110" height="480"/>
+    <rect x="1210" y="520" width="140" height="560"/>
+    <rect x="1600" y="580" width="130" height="500"/>
+    <rect x="1760" y="660" width="160" height="420"/>
+  </g>
+  <g>
+    <rect x="140" y="700" width="200" height="380" fill="url(#b1)"/>
+    <rect x="140" y="700" width="200" height="380" fill="url(#win2)"/>
+    <rect x="400" y="620" width="180" height="460" fill="url(#b2)"/>
+    <rect x="400" y="620" width="180" height="460" fill="url(#win)"/>
+    <rect x="640" y="740" width="240" height="340" fill="#25333e"/>
+    <rect x="640" y="740" width="240" height="340" fill="url(#win2)"/>
+    <rect x="940" y="680" width="200" height="400" fill="url(#b1)"/>
+    <rect x="940" y="680" width="200" height="400" fill="url(#win)"/>
+    <rect x="1200" y="760" width="260" height="320" fill="#223039"/>
+    <rect x="1200" y="760" width="260" height="320" fill="url(#win2)"/>
+    <rect x="1520" y="700" width="180" height="380" fill="url(#b2)"/>
+    <rect x="1520" y="700" width="180" height="380" fill="url(#win)"/>
+    <rect x="1740" y="800" width="180" height="280" fill="#1e2a33"/>
+  </g>
+  <g>
+    <rect x="520" y="420" width="170" height="660" fill="#1b2731"/>
+    <rect x="520" y="420" width="170" height="660" fill="url(#win2)"/>
+    <rect x="1290" y="380" width="190" height="700" fill="#18232c"/>
+    <rect x="1290" y="380" width="190" height="700" fill="url(#win)"/>
+  </g>
+  <rect y="1020" width="1920" height="60" fill="#0f171d"/>
+</svg>
