@@ -300,34 +300,27 @@
     }
     .project-frame {
       position: relative;
-      display: block;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       overflow: hidden;
-      height: clamp(320px, 60vh, 640px);
+      padding: clamp(1rem, 3vw, 2rem);
       background: radial-gradient(120% 90% at 50% 18%, #1c1e22 0%, #131518 55%, #101113 100%);
     }
     .project-frame img {
       display: block;
       width: 100%;
-      height: 100%;
-      object-fit: cover;
+      max-width: 1080px;
+      height: auto;
+      object-fit: contain;
+      filter: brightness(0.94) sepia(0.06) drop-shadow(0 24px 40px rgba(0, 0, 0, 0.45));
+      transition: transform 500ms var(--ease), filter 300ms var(--ease);
     }
-    .project-frame::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.45);
+    .project-visual:hover .project-frame img,
+    .project-visual:focus-visible .project-frame img {
+      transform: scale(1.012);
+      filter: brightness(0.99) sepia(0.04) drop-shadow(0 24px 44px rgba(0, 0, 0, 0.5));
     }
-    .project-canvas {
-      position: absolute;
-      inset: 0;
-      display: none;
-      width: 100%;
-      height: 100%;
-      touch-action: pan-y;
-    }
-    .project-frame.is-3d .project-canvas { display: block; }
-    .project-frame.is-3d img { visibility: hidden; }
 
     .project-meta {
       display: flex;
@@ -399,11 +392,10 @@
     .dialog-image {
       display: block;
       width: 100%;
-      height: 240px;
-      object-fit: cover;
-    }
-    @media (max-height: 740px) {
-      .dialog-image { height: 170px; }
+      height: clamp(180px, 38vh, 340px);
+      object-fit: contain;
+      background: #0f1113;
+      border-bottom: 1px solid var(--line);
     }
     .dialog-body { position: relative; padding: 2rem; }
     .dialog-close {
@@ -647,27 +639,26 @@
     <div class="container">
       <div class="section-head">
         <h2 class="section-title">Проекты</h2>
-        <p class="section-lead">Жилые, коммерческие и общественные здания. Поверните макет курсором или пальцем, нажмите — чтобы прочитать описание.</p>
+        <p class="section-lead">Рабочая документация: разрезы, узлы и фасады. Нажмите на лист, чтобы прочитать описание.</p>
       </div>
     </div>
 
     <div class="projects">
       <!-- Project 1 -->
       <article class="project-item">
-        <button class="project-visual" type="button" data-project="1" aria-haspopup="dialog" aria-label="Открыть описание проекта ЖК «Горизонт»">
+        <button class="project-visual" type="button" data-project="1" aria-haspopup="dialog" aria-label="Открыть описание проекта «Складское здание 24×54 м»">
           <span class="project-frame">
-            <canvas class="project-canvas" aria-hidden="true"></canvas>
-            <img src="assets/photos/project-1.jpg" alt="Жилой комплекс «Горизонт» — панорамное остекление и зелёные дворы" loading="lazy" decoding="async">
+            <img src="assets/projects/project-a.jpg" alt="Разрезы 1-1 и 2-2 складского здания 24 на 54 метра со стальным каркасом" loading="lazy" decoding="async">
           </span>
         </button>
         <div class="container">
           <div class="project-meta">
             <div class="project-copy">
-              <h3 class="project-title">ЖК «Горизонт»</h3>
-              <p class="project-desc">Городская жилая застройка с панорамным остеклением и зелёными дворами.</p>
+              <h3 class="project-title">Складское здание 24×54 м</h3>
+              <p class="project-desc">Разрезы 1-1 и 2-2: стальной каркас с шагом рам 6 м, пролёт 54 м, отметки до +13,185.</p>
             </div>
             <div class="project-side">
-              <span class="project-kind">Жилое, 2023</span>
+              <span class="project-kind">Раздел КМ, 2026</span>
               <button class="project-open" type="button" data-project="1">Описание</button>
             </div>
           </div>
@@ -676,20 +667,19 @@
 
       <!-- Project 2 -->
       <article class="project-item">
-        <button class="project-visual" type="button" data-project="2" aria-haspopup="dialog" aria-label="Открыть описание проекта БЦ «Вертикаль»">
+        <button class="project-visual" type="button" data-project="2" aria-haspopup="dialog" aria-label="Открыть описание проекта «Узлы каркаса склада»">
           <span class="project-frame">
-            <canvas class="project-canvas" aria-hidden="true"></canvas>
-            <img src="assets/photos/project-2.jpg" alt="Бизнес-центр «Вертикаль» — энергоэффективный офис класса А" loading="lazy" decoding="async">
+            <img src="assets/projects/project-b.jpg" alt="Разрезы 3-3 и 4-4 складского здания, узлы металлического каркаса" loading="lazy" decoding="async">
           </span>
         </button>
         <div class="container">
           <div class="project-meta">
             <div class="project-copy">
-              <h3 class="project-title">БЦ «Вертикаль»</h3>
-              <p class="project-desc">Офисное пространство класса А с энергоэффективной оболочкой.</p>
+              <h3 class="project-title">Узлы каркаса склада</h3>
+              <p class="project-desc">Разрезы 3-3, 4-4 и узлы рам: болтовые соединения М20, связи и прогоны.</p>
             </div>
             <div class="project-side">
-              <span class="project-kind">Коммерческое, 2022</span>
+              <span class="project-kind">Раздел КМ, 2026</span>
               <button class="project-open" type="button" data-project="2">Описание</button>
             </div>
           </div>
@@ -698,43 +688,20 @@
 
       <!-- Project 3 -->
       <article class="project-item">
-        <button class="project-visual" type="button" data-project="3" aria-haspopup="dialog" aria-label="Открыть описание проекта Резиденция «Лес»">
+        <button class="project-visual" type="button" data-project="3" aria-haspopup="dialog" aria-label="Открыть описание проекта «Совхозная»">
           <span class="project-frame">
-            <canvas class="project-canvas" aria-hidden="true"></canvas>
-            <img src="assets/photos/project-3.jpg" alt="Частная резиденция «Лес» — дом в природном ландшафте" loading="lazy" decoding="async">
+            <img src="assets/projects/project-c.jpg" alt="Фасады 1–14 и 14–1 здания на Совхозной: стальной фахверк и примыкание к существующему зданию" loading="lazy" decoding="async">
           </span>
         </button>
         <div class="container">
           <div class="project-meta">
             <div class="project-copy">
-              <h3 class="project-title">Резиденция «Лес»</h3>
-              <p class="project-desc">Частный дом в гармонии с природным ландшафтом и минималистичной эстетикой.</p>
+              <h3 class="project-title">«Совхозная»</h3>
+              <p class="project-desc">Фасады 1–14 и 14–1: замена стального фахверка с примыканием к существующему зданию.</p>
             </div>
             <div class="project-side">
-              <span class="project-kind">Частное, 2024</span>
+              <span class="project-kind">Раздел КМ</span>
               <button class="project-open" type="button" data-project="3">Описание</button>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- Project 4 -->
-      <article class="project-item">
-        <button class="project-visual" type="button" data-project="4" aria-haspopup="dialog" aria-label="Открыть описание проекта Центр «Пространство»">
-          <span class="project-frame">
-            <canvas class="project-canvas" aria-hidden="true"></canvas>
-            <img src="assets/photos/project-4.jpg" alt="Культурный центр «Пространство» — гибкие залы и естественное освещение" loading="lazy" decoding="async">
-          </span>
-        </button>
-        <div class="container">
-          <div class="project-meta">
-            <div class="project-copy">
-              <h3 class="project-title">Центр «Пространство»</h3>
-              <p class="project-desc">Общественный комплекс с гибкими залами и акцентом на естественное освещение.</p>
-            </div>
-            <div class="project-side">
-              <span class="project-kind">Общественное, 2021</span>
-              <button class="project-open" type="button" data-project="4">Описание</button>
             </div>
           </div>
         </div>
@@ -744,15 +711,15 @@
 
   <!-- Описания проектов -->
   <dialog class="project-dialog" id="project-1" aria-labelledby="project-1-title">
-    <img class="dialog-image" src="assets/photos/project-1.jpg" alt="" loading="lazy" decoding="async">
+    <img class="dialog-image" src="assets/projects/project-a.jpg" alt="" loading="lazy" decoding="async">
     <div class="dialog-body">
       <button class="dialog-close" type="button" data-close aria-label="Закрыть">✕</button>
-      <p class="dialog-kicker">Жилое, 2023</p>
-      <h3 class="dialog-title" id="project-1-title">ЖК «Горизонт»</h3>
-      <p>Городская жилая застройка с панорамным остеклением и зелёными дворами.</p>
+      <p class="dialog-kicker">Раздел КМ, 2026</p>
+      <h3 class="dialog-title" id="project-1-title">Складское здание 24×54 м</h3>
+      <p>Складское здание по адресу: Екатеринбург, ул. Артинская. Разрезы 1-1 и 2-2, узлы рам и болтовых соединений.</p>
       <dl class="dialog-facts">
-        <div><dt>Тип</dt><dd>Жилое строительство</dd></div>
-        <div><dt>Год</dt><dd>2023</dd></div>
+        <div><dt>Тип</dt><dd>Складское здание</dd></div>
+        <div><dt>Год</dt><dd>2026</dd></div>
         <div><dt>Роль</dt><dd>Главный инженер проекта</dd></div>
       </dl>
       <p class="dialog-note">Детали, состав работ и материалы расскажу при обсуждении.</p>
@@ -761,15 +728,15 @@
   </dialog>
 
   <dialog class="project-dialog" id="project-2" aria-labelledby="project-2-title">
-    <img class="dialog-image" src="assets/photos/project-2.jpg" alt="" loading="lazy" decoding="async">
+    <img class="dialog-image" src="assets/projects/project-b.jpg" alt="" loading="lazy" decoding="async">
     <div class="dialog-body">
       <button class="dialog-close" type="button" data-close aria-label="Закрыть">✕</button>
-      <p class="dialog-kicker">Коммерческое, 2022</p>
-      <h3 class="dialog-title" id="project-2-title">БЦ «Вертикаль»</h3>
-      <p>Офисное пространство класса А с энергоэффективной оболочкой.</p>
+      <p class="dialog-kicker">Раздел КМ, 2026</p>
+      <h3 class="dialog-title" id="project-2-title">Узлы каркаса склада</h3>
+      <p>Складское здание 24×54 м на ул. Артинской. Разрезы 3-3, 4-4 и узлы каркаса: соединения М20, связи и прогоны.</p>
       <dl class="dialog-facts">
-        <div><dt>Тип</dt><dd>Коммерческое строительство</dd></div>
-        <div><dt>Год</dt><dd>2022</dd></div>
+        <div><dt>Тип</dt><dd>Складское здание</dd></div>
+        <div><dt>Год</dt><dd>2026</dd></div>
         <div><dt>Роль</dt><dd>Главный инженер проекта</dd></div>
       </dl>
       <p class="dialog-note">Детали, состав работ и материалы расскажу при обсуждении.</p>
@@ -778,32 +745,15 @@
   </dialog>
 
   <dialog class="project-dialog" id="project-3" aria-labelledby="project-3-title">
-    <img class="dialog-image" src="assets/photos/project-3.jpg" alt="" loading="lazy" decoding="async">
+    <img class="dialog-image" src="assets/projects/project-c.jpg" alt="" loading="lazy" decoding="async">
     <div class="dialog-body">
       <button class="dialog-close" type="button" data-close aria-label="Закрыть">✕</button>
-      <p class="dialog-kicker">Частное, 2024</p>
-      <h3 class="dialog-title" id="project-3-title">Резиденция «Лес»</h3>
-      <p>Частный дом в гармонии с природным ландшафтом и минималистичной эстетикой.</p>
+      <p class="dialog-kicker">Раздел КМ</p>
+      <h3 class="dialog-title" id="project-3-title">«Совхозная»</h3>
+      <p>Реконструкция фасада: замена стального фахверка, примыкание к существующему зданию, отметки до +13,450.</p>
       <dl class="dialog-facts">
-        <div><dt>Тип</dt><dd>Частное строительство</dd></div>
-        <div><dt>Год</dt><dd>2024</dd></div>
-        <div><dt>Роль</dt><dd>Главный инженер проекта</dd></div>
-      </dl>
-      <p class="dialog-note">Детали, состав работ и материалы расскажу при обсуждении.</p>
-      <a class="cta cta-solid" href="#contact" data-close>Обсудить похожий проект</a>
-    </div>
-  </dialog>
-
-  <dialog class="project-dialog" id="project-4" aria-labelledby="project-4-title">
-    <img class="dialog-image" src="assets/photos/project-4.jpg" alt="" loading="lazy" decoding="async">
-    <div class="dialog-body">
-      <button class="dialog-close" type="button" data-close aria-label="Закрыть">✕</button>
-      <p class="dialog-kicker">Общественное, 2021</p>
-      <h3 class="dialog-title" id="project-4-title">Центр «Пространство»</h3>
-      <p>Общественный комплекс с гибкими залами и акцентом на естественное освещение.</p>
-      <dl class="dialog-facts">
-        <div><dt>Тип</dt><dd>Общественное строительство</dd></div>
-        <div><dt>Год</dt><dd>2021</dd></div>
+        <div><dt>Тип</dt><dd>Реконструкция фасада</dd></div>
+        <div><dt>Раздел</dt><dd>КМ</dd></div>
         <div><dt>Роль</dt><dd>Главный инженер проекта</dd></div>
       </dl>
       <p class="dialog-note">Детали, состав работ и материалы расскажу при обсуждении.</p>
@@ -965,10 +915,6 @@
 
       document.querySelectorAll('[data-project]').forEach(function (trigger) {
         trigger.addEventListener('click', function () {
-          if (trigger.dataset.dragged === '1') {
-            delete trigger.dataset.dragged;
-            return;
-          }
           openDialog(trigger.getAttribute('data-project'));
         });
       });
@@ -1022,322 +968,5 @@
     })();
   </script>
 
-  <script type="module">
-    (async function () {
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let THREE;
-      try {
-        THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
-      } catch (e) {
-        return; // остаются фотографии
-      }
-
-      const MAT = {
-        stone: new THREE.MeshStandardMaterial({ color: 0xd6cebd, roughness: 0.82, metalness: 0.03 }),
-        stoneDark: new THREE.MeshStandardMaterial({ color: 0xb3aa99, roughness: 0.86 }),
-        glass: new THREE.MeshStandardMaterial({ color: 0x4d5863, roughness: 0.3, metalness: 0.4, emissive: 0x2b333b, emissiveIntensity: 0.8 }),
-        glassLit: new THREE.MeshStandardMaterial({ color: 0x7d8b96, roughness: 0.28, metalness: 0.35, emissive: 0x2a2f35, emissiveIntensity: 0.6 }),
-        dark: new THREE.MeshStandardMaterial({ color: 0x1b1e22, roughness: 0.6 }),
-        accent: new THREE.MeshStandardMaterial({ color: 0xc8a87a, roughness: 0.45, metalness: 0.35 }),
-        green: new THREE.MeshStandardMaterial({ color: 0x394733, roughness: 0.95 }),
-        wood: new THREE.MeshStandardMaterial({ color: 0x8a6a4a, roughness: 0.8 }),
-        trunk: new THREE.MeshStandardMaterial({ color: 0x4a3b2c, roughness: 0.95 })
-      };
-
-      function box(g, w, h, d, mat, x, y, z, cast) {
-        const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
-        m.position.set(x, y + h / 2, z);
-        m.castShadow = cast !== false;
-        m.receiveShadow = true;
-        g.add(m);
-        return m;
-      }
-
-      function tree(g, x, z, s) {
-        s = s || 1;
-        box(g, 0.3 * s, 1.2 * s, 0.3 * s, MAT.trunk, x, 0, z);
-        const crown = new THREE.Mesh(new THREE.ConeGeometry(1.25 * s, 3.4 * s, 7), MAT.green);
-        crown.position.set(x, 1.2 * s + 1.7 * s, z);
-        crown.castShadow = true;
-        crown.receiveShadow = true;
-        g.add(crown);
-      }
-
-      // Каменные пояса и ленточное остекление этажей
-      function volume(g, o) {
-        const base = o.base || 0;
-        const fh = o.h / o.floors;
-        for (let i = 0; i < o.floors; i++) {
-          const y = base + i * fh;
-          box(g, o.w, fh * 0.42, o.d, MAT.stone, o.x, y, o.z);
-          box(g, o.w - 0.45, fh * 0.58 - 0.05, o.d - 0.45, MAT.glass, o.x, y + fh * 0.42, o.z, false);
-          if (o.balcony) {
-            box(g, o.w * 0.92, 0.12, 1.05, MAT.stoneDark, o.x, y + fh * 0.42 - 0.06, o.z + o.d / 2 + 0.52, false);
-            box(g, o.w * 0.92, 0.55, 0.07, MAT.dark, o.x, y + fh * 0.42 + 0.06, o.z + o.d / 2 + 1.02, false);
-          }
-        }
-        if (o.balcony) {
-          for (let k = -1; k <= 1; k++) {
-            box(g, 0.16, o.h, 0.5, MAT.stone, o.x + k * (o.w / 2 - 0.7), base, o.z + o.d / 2 + 0.28, false);
-          }
-        }
-        if (o.corners) {
-          const cw = 0.55;
-          for (let sx = -1; sx <= 1; sx += 2) {
-            for (let sz = -1; sz <= 1; sz += 2) {
-              box(g, cw, o.h, cw, MAT.stone, o.x + sx * (o.w / 2 - cw / 2 + 0.05), base, o.z + sz * (o.d / 2 - cw / 2 + 0.05));
-            }
-          }
-        }
-        box(g, o.w + 0.7, 0.32, o.d + 0.7, MAT.dark, o.x, base + o.h, o.z);
-      }
-
-      function buildResidential(g) {
-        box(g, 26, 0.7, 18, MAT.dark, 0, -0.7, 0, false);
-        volume(g, { x: -6, z: -1, w: 8, d: 7, h: 15, floors: 6, balcony: true });
-        volume(g, { x: 3, z: 0.5, w: 7, d: 8.5, h: 19, floors: 7, balcony: true });
-        volume(g, { x: 9.5, z: -3.5, w: 6, d: 6, h: 11, floors: 4, balcony: true });
-        box(g, 6, 0.22, 2.6, MAT.accent, -6, 2.3, 3.6);
-        tree(g, -11, 5, 1.1);
-        tree(g, 12, 5.5, 1.3);
-      }
-
-      function buildTower(g) {
-        box(g, 26, 0.7, 18, MAT.dark, 0, -0.7, 0, false);
-        volume(g, { x: 0, z: 0, w: 12, d: 10, h: 26, floors: 11, corners: true });
-        volume(g, { x: 0, z: 0, w: 8, d: 8, h: 8, floors: 3, base: 26, corners: true });
-        box(g, 0.32, 26, 0.32, MAT.accent, 5.9, 0, 4.9);
-        tree(g, -10, 5, 1);
-      }
-
-      function buildHouse(g) {
-        box(g, 26, 0.7, 18, MAT.dark, 0, -0.7, 0, false);
-        box(g, 12, 4.4, 9, MAT.stone, 0, 0, 0);
-        box(g, 11, 3.4, 0.3, MAT.glassLit, 0, 0.2, 4.62, false);
-        box(g, 8, 2.8, 7, MAT.wood, -1, 4.4, -0.5);
-        box(g, 6.6, 1.5, 0.25, MAT.glassLit, -1, 4.85, 3.0, false);
-        box(g, 9.2, 0.3, 8.2, MAT.dark, -1, 7.2, -0.5);
-        tree(g, -11, 5, 0.95);
-        tree(g, -7.6, 6.6, 0.7);
-        tree(g, 11.4, 4, 1);
-        tree(g, 9.6, 6.4, 0.75);
-      }
-
-      function buildPavilion(g) {
-        box(g, 26, 0.7, 18, MAT.dark, 0, -0.7, 0, false);
-        box(g, 18, 4.8, 9, MAT.glass, 0, 0, 0);
-        box(g, 0.6, 4.8, 9.4, MAT.stone, -9, 0, 0);
-        box(g, 0.6, 4.8, 9.4, MAT.stone, 9, 0, 0);
-        for (let x = -7; x <= 7; x += 2.8) box(g, 0.14, 4.8, 0.14, MAT.dark, x, 0, 4.55, false);
-        box(g, 20, 0.5, 11, MAT.stone, 0, 4.8, 0);
-        for (let i = 0; i < 3; i++) box(g, 0.4, 4.8, 0.4, MAT.dark, -8 + i * 8, 0, 5.1);
-        box(g, 2.4, 2.9, 0.18, MAT.accent, 0, 0, 4.62, false);
-        tree(g, -11, 5, 1.2);
-        tree(g, 11, 5, 1.15);
-      }
-
-      const builders = { 1: buildResidential, 2: buildTower, 3: buildHouse, 4: buildPavilion };
-      const framing = {
-        1: { dir: [0.7, 0.46, 1] },
-        2: { dir: [0.72, 0.5, 1] },
-        3: { dir: [0.68, 0.42, 1] },
-        4: { dir: [0.68, 0.44, 1] }
-      };
-
-      const items = [];
-      const clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
-      let raf = null;
-
-      function wake() {
-        if (!raf) raf = requestAnimationFrame(loop);
-      }
-
-      function loop() {
-        raf = null;
-        let moving = false;
-        for (let i = 0; i < items.length; i++) {
-          const it = items[i];
-          const dy = it.ty - it.ry;
-          const dx = it.tx - it.rx;
-          if (Math.abs(dy) > 0.0005 || Math.abs(dx) > 0.0005) {
-            it.ry += dy * 0.12;
-            it.rx += dx * 0.12;
-            it.group.rotation.set(it.rx, it.ry, 0);
-            it.needs = true;
-            moving = true;
-          }
-          if (it.needs) {
-            it.renderer.render(it.scene, it.camera);
-            it.needs = false;
-          }
-        }
-        if (moving) raf = requestAnimationFrame(loop);
-      }
-
-      function setup(visual) {
-        const type = Number(visual.getAttribute('data-project'));
-        const frame = visual.querySelector('.project-frame');
-        const canvas = visual.querySelector('.project-canvas');
-        if (!frame || !canvas || !builders[type]) return;
-
-        let renderer;
-        try {
-          renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
-        } catch (e) {
-          return;
-        }
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-        renderer.outputColorSpace = THREE.SRGBColorSpace;
-        renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.25;
-        renderer.shadowMap.enabled = true;
-        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-        renderer.setClearColor(0x000000, 0);
-
-        const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(32, 1, 1, 200);
-
-        scene.add(new THREE.HemisphereLight(0xf2ede2, 0x191b1f, 1.35));
-        const key = new THREE.DirectionalLight(0xfff3e0, 2.3);
-        key.position.set(18, 30, 22);
-        key.castShadow = true;
-        key.shadow.mapSize.set(1024, 1024);
-        key.shadow.camera.left = -30;
-        key.shadow.camera.right = 30;
-        key.shadow.camera.top = 45;
-        key.shadow.camera.bottom = -15;
-        key.shadow.camera.near = 1;
-        key.shadow.camera.far = 120;
-        key.shadow.bias = -0.0008;
-        scene.add(key);
-        const fill = new THREE.DirectionalLight(0xc3d2e2, 0.65);
-        fill.position.set(-22, 14, -18);
-        scene.add(fill);
-
-        const group = new THREE.Group();
-        const rotY = 0.52;
-        group.rotation.y = rotY;
-        scene.add(group);
-        builders[type](group);
-
-        const dir = new THREE.Vector3(framing[type].dir[0], framing[type].dir[1], framing[type].dir[2]).normalize();
-        const target = new THREE.Vector3(0, 10, 0);
-
-        function frameCamera() {
-          const bounds = new THREE.Box3().setFromObject(group);
-          const size = bounds.getSize(new THREE.Vector3());
-          const center = bounds.getCenter(new THREE.Vector3());
-          target.set(center.x, center.y, center.z);
-          const vFov = camera.fov * Math.PI / 180;
-          const distV = (size.y * 0.5) / Math.tan(vFov / 2);
-          const hFov = 2 * Math.atan(Math.tan(vFov / 2) * camera.aspect);
-          const distH = (size.x * 0.5) / Math.tan(hFov / 2);
-          const dist = Math.max(distV, distH) * 1.38;
-          camera.position.copy(target).addScaledVector(dir, dist);
-          camera.lookAt(target);
-          camera.near = dist * 0.05;
-          camera.far = dist * 6;
-          camera.updateProjectionMatrix();
-        }
-
-        const item = { visual: visual, frame: frame, renderer: renderer, scene: scene, camera: camera, group: group, ry: rotY, rx: 0, ty: rotY, tx: 0, needs: true, visible: false };
-        items.push(item);
-
-        function resize() {
-          const w = frame.clientWidth;
-          const h = frame.clientHeight;
-          if (!w || !h) return;
-          renderer.setSize(w, h, false);
-          camera.aspect = w / h;
-          frameCamera();
-          item.needs = true;
-          wake();
-        }
-        resize();
-        if (typeof ResizeObserver !== 'undefined') new ResizeObserver(resize).observe(frame);
-
-        frame.classList.add('is-3d');
-        renderer.render(scene, camera);
-
-        if (!reduceMotion) {
-          let pressed = false;
-          let lastX = 0;
-          let lastY = 0;
-          let moved = 0;
-
-          visual.addEventListener('pointermove', function (e) {
-            if (e.pointerType === 'mouse') {
-              const r = visual.getBoundingClientRect();
-              const px = (e.clientX - r.left) / r.width;
-              const py = (e.clientY - r.top) / r.height;
-              item.ty = rotY + (px - 0.5) * 1.35;
-              item.tx = clamp((py - 0.5) * 0.2, -0.16, 0.16);
-              wake();
-              return;
-            }
-            if (!pressed) return;
-            const dx = e.clientX - lastX;
-            const dy = e.clientY - lastY;
-            lastX = e.clientX;
-            lastY = e.clientY;
-            moved += Math.abs(dx) + Math.abs(dy);
-            item.ty = clamp(item.ty + dx * 0.008, rotY - 1.1, rotY + 1.1);
-            item.tx = clamp(item.tx + dy * 0.002, -0.16, 0.16);
-            wake();
-          });
-
-          visual.addEventListener('pointerleave', function (e) {
-            if (e.pointerType !== 'mouse' || pressed) return;
-            item.ty = rotY;
-            item.tx = 0;
-            wake();
-          });
-
-          visual.addEventListener('pointerdown', function (e) {
-            if (e.pointerType === 'mouse') return;
-            pressed = true;
-            moved = 0;
-            lastX = e.clientX;
-            lastY = e.clientY;
-            try { visual.setPointerCapture(e.pointerId); } catch (err) {}
-          });
-
-          function release() {
-            if (!pressed) return;
-            pressed = false;
-            if (moved > 10) {
-              visual.dataset.dragged = '1';
-              window.setTimeout(function () { delete visual.dataset.dragged; }, 350);
-            }
-            item.ty = rotY;
-            item.tx = 0;
-            wake();
-          }
-
-          visual.addEventListener('pointerup', release);
-          visual.addEventListener('pointercancel', release);
-        }
-
-        if (typeof IntersectionObserver !== 'undefined') {
-          new IntersectionObserver(function (entries) {
-            item.visible = entries[0].isIntersecting;
-            if (item.visible) { item.needs = true; wake(); }
-          }, { rootMargin: '200px' }).observe(visual);
-        } else {
-          item.visible = true;
-        }
-      }
-
-      const io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          io.unobserve(entry.target);
-          setup(entry.target);
-        });
-      }, { rootMargin: '400px' });
-
-      document.querySelectorAll('.project-visual').forEach(function (v) { io.observe(v); });
-    })();
-  </script>
 </body>
 </html>
